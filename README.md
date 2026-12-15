@@ -67,6 +67,22 @@ The development server starts on `http://localhost:3000`.
 | `npm run lint` | Run TypeScript type checking (`tsc --noEmit`) |
 | `npm run format` | Format source files with `oxfmt` |
 
+## Deploying to GitHub Pages
+
+Because this site is built with Vite, React, and TypeScript, it must be compiled to static files (`dist/`) rather than served directly from the source branch.
+
+This repository is pre-configured for GitHub Pages:
+
+- `vite.config.ts` uses `base: './'` so assets resolve properly on both user sites (`https://<username>.github.io/`) and project repositories (`https://<username>.github.io/<repo>/`).
+- `public/.nojekyll` disables Jekyll processing on the published output.
+- `.github/workflows/deploy.yml` automatically builds and deploys `dist/` on every push to `main`.
+
+To enable deployment on GitHub:
+
+1. Push this repository to GitHub (on the `main` branch).
+2. Open **Settings → Pages** in your repository.
+3. Under **Build and deployment → Source**, select **GitHub Actions**.
+
 ## Updating Portfolio Content
 
 All projects, categories, skills, credentials, capabilities, and social links are maintained in `src/data/portfolio.ts`. Add new artwork under `src/assets/images/` and register it in `projectArt` to display additional project cards automatically.
