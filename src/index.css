@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'DM Sans', sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --color-canvas: #f5f3ed;
+  --color-ink: #292a23;
+  --color-muted: #59594e;
+  --color-line: #d5d1c6;
+  --color-signal: #565e48;
+  --color-stone: #ebe8df;
+  --ease-gallery: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-contour-resolve: contour-resolve 1250ms cubic-bezier(.35,.05,.25,1) both;
+  --animate-field-grain: field-grain 1350ms ease-out both;
+  --animate-title-register: title-register 1000ms var(--ease-gallery) 200ms both;
+  --animate-print-reveal: print-reveal 820ms var(--ease-gallery) 540ms both;
+  --animate-caption-settle: caption-settle 420ms var(--ease-gallery) 1040ms both;
+}
+
+@keyframes contour-resolve {
+  0% {
+    d: var(--contour-start);
+    stroke-dasharray: .24 1.9;
+    stroke-dashoffset: 2.4;
+  }
+  35% { stroke-dasharray: .72 1.42; }
+  82%, 100% {
+    d: var(--contour-end);
+    stroke-dasharray: 2.14 0;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes field-grain {
+  0%, 15% { opacity: .55; }
+  100% { opacity: .14; }
+}
+
+@keyframes title-register {
+  0% { opacity: .56; transform: translate(.075em, -.072em); }
+  44% { opacity: .46; }
+  100% { opacity: 0; transform: translate(0, 0); }
+}
+
+@keyframes print-reveal {
+  from {
+    clip-path: inset(17% 0 24% 0);
+    transform: scale(1.035);
+  }
+  to {
+    clip-path: inset(0);
+    transform: scale(1);
+  }
+}
+
+@keyframes caption-settle {
+  from { transform: translateY(5px); }
+  to { transform: translateY(0); }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-canvas text-ink;
+  }
+
+  ::selection {
+    @apply bg-[#dce0cf] text-ink;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
