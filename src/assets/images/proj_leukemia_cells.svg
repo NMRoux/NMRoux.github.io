@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Optical microscopy peripheral blood smear showing erythrocytes and classified leukemic lymphoblasts">
+  <defs>
+    <radialGradient id="lensField" cx="50%" cy="48%" r="54%">
+      <stop offset="0%" stop-color="#f5f1e6" />
+      <stop offset="68%" stop-color="#ebe5d5" />
+      <stop offset="90%" stop-color="#d8d1be" />
+      <stop offset="100%" stop-color="#252720" />
+    </radialGradient>
+    <radialGradient id="vignette" cx="50%" cy="50%" r="54%">
+      <stop offset="76%" stop-color="#1d1f19" stop-opacity="0" />
+      <stop offset="91%" stop-color="#1d1f19" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#181a15" stop-opacity="1" />
+    </radialGradient>
+    <radialGradient id="rbc" cx="46%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#efe8da" stop-opacity="0.92" />
+      <stop offset="48%" stop-color="#c39a8e" stop-opacity="0.78" />
+      <stop offset="86%" stop-color="#a67c71" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#8b665c" stop-opacity="0.65" />
+    </radialGradient>
+    <radialGradient id="cytoplasm" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d4d2c6" stop-opacity="0.92" />
+      <stop offset="75%" stop-color="#b4b7a7" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="#8d927f" stop-opacity="0.7" />
+    </radialGradient>
+    <radialGradient id="nucleusDark" cx="40%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#5a614e" />
+      <stop offset="60%" stop-color="#3c4234" />
+      <stop offset="100%" stop-color="#272a22" />
+    </radialGradient>
+    <filter id="softGrain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" stitchTiles="stitch" result="noise" />
+      <feColorMatrix type="saturate" values="0" in="noise" result="mono" />
+      <feComponentTransfer in="mono" result="faint">
+        <feFuncA type="linear" slope="0.06" />
+      </feComponentTransfer>
+      <feBlend mode="multiply" in="SourceGraphic" in2="faint" />
+    </filter>
+    <clipPath id="eyepiece">
+      <circle cx="400" cy="300" r="292" />
+    </clipPath>
+  </defs>
+
+  <!-- Outer dark microscope barrel -->
+  <rect width="800" height="600" fill="#1b1d17" />
+
+  <!-- Illuminated optical field -->
+  <g clip-path="url(#eyepiece)" filter="url(#softGrain)">
+    <rect width="800" height="600" fill="url(#lensField)" />
+
+    <!-- Subtle optical micrometer reticle -->
+    <g stroke="#565e48" stroke-opacity="0.16" stroke-width="1" fill="none">
+      <circle cx="400" cy="300" r="215" stroke-dasharray="3 6" />
+      <line x1="118" y1="300" x2="682" y2="300" />
+      <line x1="400" y1="18" x2="400" y2="582" />
+    </g>
+
+    <!-- Background erythrocytes (healthy biconcave red blood cells) -->
+    <g>
+      <circle cx="230" cy="182" r="21" fill="url(#rbc)" />
+      <circle cx="275" cy="146" r="19" fill="url(#rbc)" />
+      <circle cx="332" cy="126" r="22" fill="url(#rbc)" />
+      <circle cx="456" cy="120" r="20" fill="url(#rbc)" />
+      <circle cx="518" cy="148" r="22" fill="url(#rbc)" />
+      <circle cx="578" cy="192" r="19" fill="url(#rbc)" />
+      <circle cx="195" cy="248" r="22" fill="url(#rbc)" />
+      <circle cx="256" cy="238" r="18" fill="url(#rbc)" />
+      <circle cx="310" cy="202" r="20" fill="url(#rbc)" />
+      <circle cx="486" cy="212" r="21" fill="url(#rbc)" />
+      <circle cx="548" cy="246" r="19" fill="url(#rbc)" />
+      <circle cx="614" cy="264" r="22" fill="url(#rbc)" />
+      <circle cx="182" cy="328" r="20" fill="url(#rbc)" />
+      <circle cx="238" cy="370" r="22" fill="url(#rbc)" />
+      <circle cx="298" cy="336" r="19" fill="url(#rbc)" />
+      <circle cx="360" cy="396" r="21" fill="url(#rbc)" />
+      <circle cx="448" cy="392" r="20" fill="url(#rbc)" />
+      <circle cx="524" cy="342" r="22" fill="url(#rbc)" />
+      <circle cx="596" cy="352" r="19" fill="url(#rbc)" />
+      <circle cx="216" cy="434" r="20" fill="url(#rbc)" />
+      <circle cx="286" cy="466" r="21" fill="url(#rbc)" />
+      <circle cx="348" cy="488" r="19" fill="url(#rbc)" />
+      <circle cx="430" cy="482" r="22" fill="url(#rbc)" />
+      <circle cx="496" cy="456" r="20" fill="url(#rbc)" />
+      <circle cx="566" cy="422" r="21" fill="url(#rbc)" />
+      <circle cx="394" cy="186" r="18" fill="url(#rbc)" />
+      <circle cx="468" cy="288" r="19" fill="url(#rbc)" />
+      <circle cx="322" cy="268" r="18" fill="url(#rbc)" />
+    </g>
+
+    <!-- Fine platelets -->
+    <g fill="#6c735f" fill-opacity="0.55">
+      <circle cx="282" cy="294" r="3.5" />
+      <circle cx="289" cy="298" r="2.5" />
+      <circle cx="508" cy="292" r="3.2" />
+      <circle cx="426" cy="232" r="2.8" />
+      <circle cx="352" cy="348" r="3.4" />
+      <circle cx="458" cy="436" r="2.6" />
+    </g>
+
+    <!-- Primary Leukemic Lymphoblast (center focal cell) -->
+    <g transform="translate(396 296)">
+      <ellipse cx="0" cy="0" rx="49" ry="45" fill="url(#cytoplasm)" stroke="#68705b" stroke-width="1.4" />
+      <path d="M -31 -12 C -34 -32, -8 -39, 14 -31 C 33 -24, 38 -2, 29 19 C 20 36, -6 37, -23 26 C -35 18, -28 2, -31 -12 Z" fill="url(#nucleusDark)" />
+      <!-- Chromatin nucleoli details -->
+      <ellipse cx="-8" cy="-8" rx="9" ry="7" fill="#77806a" fill-opacity="0.34" />
+      <ellipse cx="11" cy="9" rx="7" ry="6" fill="#77806a" fill-opacity="0.28" />
+      <circle cx="-15" cy="10" r="4" fill="#1e201a" fill-opacity="0.35" />
+      <!-- Precision classification target reticle -->
+      <circle cx="0" cy="0" r="64" fill="none" stroke="#565e48" stroke-width="1.35" stroke-dasharray="6 4" />
+      <path d="M -72 0 h 12 M 60 0 h 12 M 0 -72 v 12 M 0 60 v 12" stroke="#565e48" stroke-width="1.35" />
+    </g>
+
+    <!-- Secondary Leukoblast (upper-left quadrant) -->
+    <g transform="translate(262 296)">
+      <ellipse cx="0" cy="0" rx="34" ry="32" fill="url(#cytoplasm)" stroke="#68705b" stroke-width="1.2" />
+      <path d="M -20 -8 C -21 -22, -2 -27, 13 -19 C 24 -12, 24 8, 13 18 C 2 26, -15 22, -21 10 C -24 3, -19 -2, -20 -8 Z" fill="url(#nucleusDark)" />
+      <circle cx="4" cy="-3" r="6" fill="#7c846f" fill-opacity="0.3" />
+      <rect x="-44" y="-44" width="88" height="88" fill="none" stroke="#565e48" stroke-width="1" stroke-opacity="0.65" />
+      <path d="M -44 -34 v -10 h 10 M 34 -44 h 10 v 10 M 44 34 v 10 h -10 M -34 44 h -10 v -10" fill="none" stroke="#292a23" stroke-width="1.6" />
+    </g>
+
+    <!-- Segmented Neutrophil (upper-right) -->
+    <g transform="translate(526 206)">
+      <circle cx="0" cy="0" r="32" fill="url(#cytoplasm)" stroke="#7b816e" stroke-width="1.1" />
+      <path d="M -16 -6 C -20 -16, -6 -21, -2 -11 C 2 -4, 7 -15, 16 -12 C 23 -8, 21 6, 12 9 C 5 11, 8 20, -2 19 C -12 18, -14 8, -9 3 C -13 1, -14 -2, -16 -6 Z" fill="url(#nucleusDark)" />
+    </g>
+
+    <!-- Lymphocyte (lower-right) -->
+    <g transform="translate(510 398)">
+      <circle cx="0" cy="0" r="36" fill="url(#cytoplasm)" stroke="#68705b" stroke-width="1.2" />
+      <circle cx="-3" cy="2" r="24" fill="url(#nucleusDark)" />
+      <ellipse cx="-8" cy="-4" rx="7" ry="5" fill="#77806a" fill-opacity="0.28" />
+      <circle cx="0" cy="0" r="46" fill="none" stroke="#565e48" stroke-width="1.1" stroke-dasharray="4 4" stroke-opacity="0.7" />
+    </g>
+
+    <!-- Monocyte (lower-left) -->
+    <g transform="translate(324 420)">
+      <ellipse cx="0" cy="0" rx="30" ry="27" fill="url(#cytoplasm)" stroke="#7b816e" stroke-width="1.1" />
+      <path d="M -16 -4 C -17 -16, 2 -19, 12 -11 C 19 -4, 17 12, 6 15 C -4 18, -6 7, -1 3 C -6 3, -15 6, -16 -4 Z" fill="url(#nucleusDark)" />
+    </g>
+
+    <!-- Subtle optical scale bar in lower right of lens -->
+    <g stroke="#292a23" stroke-opacity="0.58" stroke-width="1.2">
+      <line x1="538" y1="504" x2="618" y2="504" />
+      <line x1="538" y1="498" x2="538" y2="510" />
+      <line x1="578" y1="500" x2="578" y2="508" />
+      <line x1="618" y1="498" x2="618" y2="510" />
+    </g>
+  </g>
+
+  <!-- Eyepiece optical vignette -->
+  <rect width="800" height="600" fill="url(#vignette)" />
+</svg>

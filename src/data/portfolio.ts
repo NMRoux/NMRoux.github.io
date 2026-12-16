@@ -3,12 +3,20 @@ import helixlabArt from '../assets/images/proj_helixlab_1797375639977.jpg'
 import mixlabArt from '../assets/images/proj_mixlab_1797375640409.jpg'
 import myopaceArt from '../assets/images/proj_myopace_1797375640865.jpg'
 import epochArchitectArt from '../assets/images/proj_epoch_architect_1797375641307.jpg'
-import microscopyArt from '../assets/images/alt_medical_microscopy_1797375201810.jpg'
-import natureArt from '../assets/images/alt_nature_vision_1797375201399.jpg'
-import nlpArt from '../assets/images/alt_scientific_nlp_1797375203570.jpg'
-import financeArt from '../assets/images/alt_paris_finance_1797375203701.jpg'
-import engineeringArt from '../assets/images/alt_cloud_data_1797375203824.jpg'
-import biomedicalArt from '../assets/images/alt_robotics_bio_1797375203557.jpg'
+import leukemiaArt from '../assets/images/proj_leukemia_cells.svg'
+import kidneyArt from '../assets/images/alt_medical_microscopy_1797375201810.jpg'
+import plantArt from '../assets/images/alt_nature_vision_1797375201399.jpg'
+import wildlifeArt from '../assets/images/proj_wildlife_seals_1797451119450.jpg'
+import conwayArt from '../assets/images/proj_conway_grid.svg'
+import scientificNlpArt from '../assets/images/alt_scientific_nlp_1797375203570.jpg'
+import disasterTweetsArt from '../assets/images/proj_disaster_alerts_1797451121788.jpg'
+import parisPropertyArt from '../assets/images/alt_paris_finance_1797375203701.jpg'
+import momentumArt from '../assets/images/proj_momentum_trading_1797451121068.jpg'
+import creditScoringArt from '../assets/images/proj_credit_scoring_1797451123231.jpg'
+import dataStackArt from '../assets/images/alt_cloud_data_1797375203824.jpg'
+import neuroRobotArt from '../assets/images/alt_robotics_bio_1797375203557.jpg'
+import dnaAlignmentArt from '../assets/images/proj_dna_alignment_1797451123174.jpg'
+import portfolioWebArt from '../assets/images/proj_portfolio_web_1797451125355.jpg'
 
 export type Category =
   | 'Computer Vision'
@@ -16,6 +24,8 @@ export type Category =
   | 'Finance & Analytics'
   | 'Data Engineering & Cloud'
   | 'Engineering & Systems'
+  | 'GenAI & Applications'
+  | 'MLOps'
 
 export type ArtKey =
   | 'clinigraph'
@@ -23,12 +33,20 @@ export type ArtKey =
   | 'mixlab'
   | 'myopace'
   | 'epoch'
-  | 'microscopy'
-  | 'nature'
-  | 'nlp'
-  | 'finance'
-  | 'engineering'
-  | 'biomedical'
+  | 'leukemia'
+  | 'kidney'
+  | 'plant'
+  | 'wildlife'
+  | 'conway'
+  | 'scientificNlp'
+  | 'disasterTweets'
+  | 'parisProperty'
+  | 'momentum'
+  | 'creditScoring'
+  | 'dataStack'
+  | 'awsCluster'
+  | 'neuroRobot'
+  | 'dnaAlignment'
 
 export interface Project {
   id: string
@@ -91,35 +109,75 @@ export const projectArt: Record<ArtKey, { src: string; alt: string; plate: strin
     alt: 'Hand-sculpted travertine relief continents set over a dark patinated bronze cartographic globe.',
     plate: 'Plate V · Cartographic 3D Planetary Simulation',
   },
-  microscopy: {
-    src: microscopyArt,
-    alt: 'Optical microscopy slide showing stained blood cells and kidney glomerular tissue in muted olive and warm cream tones.',
-    plate: 'Plate VI · Cellular & Tissue Microscopy',
+  leukemia: {
+    src: leukemiaArt,
+    alt: 'Optical microscopy peripheral blood smear depicting erythrocytes and nucleated leukemic lymphoblasts within a classification reticle.',
+    plate: 'Plate VI · Hematologic Cell Classification',
   },
-  nature: {
-    src: natureArt,
-    alt: 'Close-up botanical study of veined orchard leaves in soft overcast light with desaturated sage-olive grading.',
-    plate: 'Plate VII · Ecological & Pattern Vision',
+  kidney: {
+    src: kidneyArt,
+    alt: 'Optical microscopy slide showing a renal glomerulus and surrounding kidney tubules stained in muted olive and warm cream tones.',
+    plate: 'Plate VII · Renal Glomerulus Histology',
   },
-  nlp: {
-    src: nlpArt,
+  plant: {
+    src: plantArt,
+    alt: 'Close-up botanical study of veined apple orchard leaves in soft overcast light with desaturated sage-olive grading.',
+    plate: 'Plate VIII · Orchard Foliage Pathology',
+  },
+  wildlife: {
+    src: wildlifeArt,
+    alt: 'High-angle aerial documentary photograph of a marine seal colony resting along a pale coastal sandbar beside misty ocean water.',
+    plate: 'Plate IX · Aerial Marine Wildlife Census',
+  },
+  conway: {
+    src: conwayArt,
+    alt: 'Archival cellular automaton lattice showing Conway’s Game of Life gliders, pulsar, and reconstructed prior states.',
+    plate: 'Plate X · Reverse Cellular Automaton Grid',
+  },
+  scientificNlp: {
+    src: scientificNlpArt,
     alt: 'Open archival scientific research journals stacked on warm stone under diffused studio window light.',
-    plate: 'Plate VIII · Scientific Corpus & Language',
+    plate: 'Plate XI · Scientific Corpus & Citations',
   },
-  finance: {
-    src: financeArt,
+  disasterTweets: {
+    src: disasterTweetsArt,
+    alt: 'Matte charcoal emergency weather radio transceiver and storm dispatch sheets beside a rain-streaked city skyline window.',
+    plate: 'Plate XII · Real-Time Emergency Signal Detection',
+  },
+  parisProperty: {
+    src: parisPropertyArt,
     alt: 'Aerial view of Parisian Haussmann zinc rooftops and geometric limestone boulevards in soft morning mist.',
-    plate: 'Plate IX · Urban & Quantitative Analytics',
+    plate: 'Plate XIII · Parisian Urban Real Estate',
   },
-  engineering: {
-    src: engineeringArt,
+  momentum: {
+    src: momentumArt,
+    alt: 'Overhead quantitative research desk with archival cream sheets of ascending equity trend curves, scatter plots, and a brass ruler.',
+    plate: 'Plate XIV · Equity Momentum Backtesting',
+  },
+  creditScoring: {
+    src: creditScoringArt,
+    alt: 'Folded residential house floor plans, brushed bronze house key, and geometric risk calibration cards on travertine stone.',
+    plate: 'Plate XV · Home Credit Risk & Explainability',
+  },
+  dataStack: {
+    src: dataStackArt,
     alt: 'Minimalist data center server racks and neatly routed matte black network conduits in a quiet corridor.',
-    plate: 'Plate X · Cloud & Data Infrastructure',
+    plate: 'Plate XVI · Containerized Open-Source Data Stack',
   },
-  biomedical: {
-    src: biomedicalArt,
-    alt: 'Precision articulated robotic arm beside laboratory glassware on a dark honed slate engineering workbench.',
-    plate: 'Plate XI · Robotics & Biomedical Systems',
+  awsCluster: {
+    src: `${import.meta.env.BASE_URL}studies/network.webp`,
+    alt: 'Sculptural three-dimensional distributed node network suspended in dark olive charcoal light.',
+    plate: 'Plate XVII · Distributed Cloud ML Cluster',
+  },
+  neuroRobot: {
+    src: neuroRobotArt,
+    alt: 'Precision articulated robotic arm beside laboratory glassware and calipers on a dark honed slate engineering workbench.',
+    plate: 'Plate XVIII · Autonomous Neurorehabilitation Robotics',
+  },
+  dnaAlignment: {
+    src: dnaAlignmentArt,
+    alt: 'Frosted glass and brushed bronze DNA double-helix molecular model beside pairwise nucleotide alignment strips on dark slate.',
+    plate: 'Plate XIX · Pairwise DNA & RNA Sequence Alignment',
   },
 }
 
@@ -129,6 +187,8 @@ export const categories: readonly Category[] = [
   'Finance & Analytics',
   'Data Engineering & Cloud',
   'Engineering & Systems',
+  'GenAI & Applications',
+  'MLOps',
 ]
 
 export const projects: readonly Project[] = [
@@ -217,7 +277,7 @@ export const projects: readonly Project[] = [
     name: 'Cell Classification in Leukemia',
     subtitle: 'Image classification for blood cell diagnostics',
     category: 'Computer Vision',
-    art: 'microscopy',
+    art: 'leukemia',
     summary: 'Deep learning pipeline distinguishing healthy and leukemic blood cells, packaged for clinical exploration.',
     context:
       'Cell classification in leukemia remains challenging because healthy and malignant cells share close visual similarities, making manual review slow and prone to human error.',
@@ -232,7 +292,7 @@ export const projects: readonly Project[] = [
     name: 'Kidney Glomerulus Segmentation',
     subtitle: 'Instance segmentation across high-resolution microscopy slides',
     category: 'Computer Vision',
-    art: 'microscopy',
+    art: 'kidney',
     summary: 'Mask R-CNN pipeline detecting glomerulus structures inside multi-hundred-megabyte HuBMAP tissue scans.',
     context:
       'Originating from the HuBMAP initiative to map the human body at cellular resolution, this challenge combined massive microscopy files (hundreds of megabytes each) with only 8 training slides.',
@@ -247,7 +307,7 @@ export const projects: readonly Project[] = [
     name: 'Plant Pathology',
     subtitle: 'Identifying parasites and bacterial infestation in apple orchards',
     category: 'Computer Vision',
-    art: 'nature',
+    art: 'plant',
     summary: 'Augmented convolutional vision models classifying leaf disease under real-world lighting and background shifts.',
     context:
       'Field-captured foliage exhibits wide variation in leaf color, morphology, infection stage, non-uniform backgrounds, and changing natural illumination.',
@@ -262,7 +322,7 @@ export const projects: readonly Project[] = [
     name: 'Wildlife Preservation',
     subtitle: 'Automated population counting via aerial object detection',
     category: 'Computer Vision',
-    art: 'nature',
+    art: 'wildlife',
     summary: 'Aerial object counting combining clustering baselines and Detectron2 bounding boxes for marine wildlife surveys.',
     context:
       'Conservation teams rely on accurate censuses across colonies of thousands of animals, where manual field counts are expensive and difficult to repeat consistently.',
@@ -277,7 +337,7 @@ export const projects: readonly Project[] = [
     name: 'Conway’s Reverse Game',
     subtitle: 'Inferring prior cellular automaton states with deep learning',
     category: 'Computer Vision',
-    art: 'nature',
+    art: 'conway',
     summary: 'Iterative convolutional frame-prediction network trained to reconstruct earlier Game of Life grid states.',
     context:
       'Conway’s Game of Life evolves deterministically forward on a 25×25 grid; reversing that evolution tests whether deep neural networks can recover hidden initial configurations.',
@@ -292,7 +352,7 @@ export const projects: readonly Project[] = [
     name: 'NLP in Scientific Publications',
     subtitle: 'Detecting public dataset citations across research papers',
     category: 'NLP & Text',
-    art: 'nlp',
+    art: 'scientificNlp',
     summary: 'Custom Named Entity Recognition pipeline mitigating catastrophic forgetting across 14,000 scientific articles.',
     context:
       'Built for the Coleridge Initiative Kaggle competition to trace how publicly funded datasets are cited across scientific literature and where they drive measurable societal impact.',
@@ -307,7 +367,7 @@ export const projects: readonly Project[] = [
     name: 'Disaster Tweet Classification',
     subtitle: 'Identifying real-time emergency signals in social posts',
     category: 'NLP & Text',
-    art: 'nlp',
+    art: 'disasterTweets',
     summary: 'Containerized NLP classification service separating genuine emergency tweets from figurative language.',
     context:
       'Public social networks surface real-time updates during unfolding crises, giving emergency services an early signal when genuine reports can be separated from everyday metaphors.',
@@ -322,7 +382,7 @@ export const projects: readonly Project[] = [
     name: 'Parisian Property Prices',
     subtitle: 'Street-level geospatial mapping and price prediction',
     category: 'Finance & Analytics',
-    art: 'finance',
+    art: 'parisProperty',
     summary: 'Geospatial real-estate maps, TensorFlow fair-price modeling, and scraped rental yield analysis for Paris.',
     context:
       'Using five years of open French government property transaction records, this project mapped neighborhood pricing structure and evaluated fair purchase prices for real apartment hunting.',
@@ -337,7 +397,7 @@ export const projects: readonly Project[] = [
     name: 'Momentum Trading Strategies',
     subtitle: 'Decomposing abnormal excess returns in equity momentum',
     category: 'Finance & Analytics',
-    art: 'finance',
+    art: 'momentum',
     summary: 'Quantitative backtesting in R investigating market-cap and price drivers of 6-month stock momentum.',
     context:
       'Simple momentum rules—buying top-performing equities over 6 months and shorting bottom performers—have historically generated abnormal returns before transaction costs.',
@@ -352,7 +412,7 @@ export const projects: readonly Project[] = [
     name: 'Home Credit Scoring & API',
     subtitle: 'Interactive model serving and explainability dashboard',
     category: 'Finance & Analytics',
-    art: 'finance',
+    art: 'creditScoring',
     summary: 'End-to-end credit scoring proof of concept pairing a lightweight HUG REST API with a Dash Plotly web app.',
     context:
       'Machine learning models become actionable only when users can query live predictions and inspect how underlying features influenced a credit risk decision.',
@@ -367,7 +427,7 @@ export const projects: readonly Project[] = [
     name: 'Open-Source Data Stack',
     subtitle: 'Containerized orchestration, ingestion, and SQL transformation',
     category: 'Data Engineering & Cloud',
-    art: 'engineering',
+    art: 'dataStack',
     summary: 'Self-hosted modern data stack combining Airflow, Airbyte, dbt, and PostgreSQL inside Docker containers.',
     context:
       'Growing teams often weigh costly commercial data platforms against building flexible internal infrastructure before their analytics maturity justifies enterprise licenses.',
@@ -382,7 +442,7 @@ export const projects: readonly Project[] = [
     name: 'AWS Cloud ML Deployment',
     subtitle: 'Distributed deep-learning feature extraction on AWS EMR',
     category: 'Data Engineering & Cloud',
-    art: 'engineering',
+    art: 'awsCluster',
     summary: 'Scalable PySpark computer vision pipeline linking AWS S3 image storage with distributed EMR clusters.',
     context:
       'Transitioning trained vision models from a single workstation to production cloud infrastructure requires resilient storage, parallel compute, and repeatable data access.',
@@ -397,7 +457,7 @@ export const projects: readonly Project[] = [
     name: 'Neurorehabilitation Robot',
     subtitle: 'Interactive autonomous assistant for post-stroke recovery',
     category: 'Engineering & Systems',
-    art: 'biomedical',
+    art: 'neuroRobot',
     summary: 'C++ robotics platform combining an iRobot base, ultrasonic sensing, and a custom robotic arm for therapy.',
     context:
       'Post-stroke neurorehabilitation demands repetitive, physically demanding exercises where sustaining patient engagement directly supports recovery.',
@@ -412,28 +472,13 @@ export const projects: readonly Project[] = [
     name: 'DNA / RNA Sequence Matching',
     subtitle: 'Mobile pairwise sequence alignment for bioinformatics',
     category: 'Engineering & Systems',
-    art: 'biomedical',
+    art: 'dnaAlignment',
     summary: 'Native Java Android application implementing the Needleman-Wunsch global alignment algorithm.',
     context:
       'Created during biomedical engineering coursework to translate foundational sequence alignment methods into a portable interactive utility.',
     approach:
       'Built an Android SDK application in Java implementing dynamic-programming global alignment via the Needleman-Wunsch algorithm to compare and score DNA and RNA strands.',
     tools: ['Java', 'Android SDK', 'Bioinformatics', 'Needleman-Wunsch'],
-    repoUrl: GITHUB_URL,
-    repoLabel: 'View on GitHub',
-  },
-  {
-    id: '20',
-    name: 'Personal Portfolio Website',
-    subtitle: 'Interactive portfolio architecture for ML & engineering work',
-    category: 'Engineering & Systems',
-    art: 'biomedical',
-    summary: 'Continuous personal portfolio evolving from static HTML/Bootstrap filtering into an editorial React monograph.',
-    context:
-      'Designed as a living showcase for completed machine learning, cloud engineering, and biomedical software projects.',
-    approach:
-      'Originally built in HTML and Bootstrap with category filtering, analytics, and messaging workflows, and now refactored into an accessible editorial single-page site with structured case studies.',
-    tools: ['TypeScript', 'React', 'Tailwind CSS', 'HTML', 'Web Analytics'],
     repoUrl: GITHUB_URL,
     repoLabel: 'View on GitHub',
   },
@@ -476,6 +521,12 @@ export const capabilities: readonly Capability[] = [
     description:
       'Designing and deploying measurement architectures and cookie consent setups across tag management and consent management platforms.',
   },
+  {
+    id: '07',
+    title: 'GenAI',
+    description:
+      'Framing, designing, developing and deploying GenAI architectures from RAG to multi-hop agents with MCP tool calling.',
+  },
 ]
 
 export const credentials: readonly Credential[] = [
@@ -504,13 +555,13 @@ export const credentials: readonly Credential[] = [
     url: 'https://www.artefact.com/about-us/',
   },
   {
-    title: 'MSc in Managerial & Financial Economics',
+    title: 'Master in Managerial & Financial Economics',
     institution: 'HEC Paris',
     kind: 'Business master',
     url: 'https://www.hec.edu/en/master-s-programs/specialized-masters/msc-managerial-and-financial-economics',
   },
   {
-    title: 'MSc in Biomedical Engineering',
+    title: 'MEng in Biomedical Engineering',
     institution: 'Imperial College London',
     kind: 'Engineering master',
     url: 'https://www.imperial.ac.uk/bioengineering/',
@@ -542,14 +593,14 @@ export const skills: readonly string[] = [
 
 export const profile = {
   name: 'Nicolas Roux',
-  role: 'Full-Stack Data Scientist',
+  role: 'Full-Stack Data Scientist and AI Engineer',
   tagline: 'Developing algorithms to explore, visualize, and predict data.',
   heroIntro:
-    'I’m Nicolas Roux, a full-stack data scientist bridging applied machine learning, MLOps, product ownership, and biomedical engineering.',
+    'I’m Nicolas Roux, a full-stack data scientist bridging applied AI, machine learning, MLOps, product ownership, and biomedical engineering.',
   highlights: [
     'Full-Stack Data Scientist & MLOps',
-    'MSc Managerial & Financial Economics · HEC Paris',
-    'MSc Biomedical Engineering · Imperial College London',
+    'Master Managerial & Financial Economics · HEC Paris',
+    'MEng Biomedical Engineering · Imperial College London',
   ],
   bioPrimary:
     'With dual degrees in business and engineering and experience across both industry and consulting, I focus on technical challenges with clear business impact. My programming roots began with a neurorehabilitation robot in C++, an Android app for DNA and RNA alignment in Java, and memristor network simulations in MATLAB—expanding into financial trading strategies in R and end-to-end data science applications in Python and Google Cloud Platform.',

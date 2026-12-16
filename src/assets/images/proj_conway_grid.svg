@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Archival cellular automaton matrix depicting Conway's Game of Life patterns and reconstructed prior states">
+  <defs>
+    <linearGradient id="deskMat" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2c2e26" />
+      <stop offset="100%" stop-color="#1e201a" />
+    </linearGradient>
+    <linearGradient id="paperSheet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5f2e9" />
+      <stop offset="100%" stop-color="#e8e3d5" />
+    </linearGradient>
+    <filter id="paperShadow" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0f100c" flood-opacity="0.45" />
+    </filter>
+    <!-- 25x18 grid cell pattern: 24px cells -->
+    <pattern id="lifeGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#cdc7b8" stroke-width="0.9" />
+    </pattern>
+  </defs>
+
+  <!-- Dark slate architectural desk background -->
+  <rect width="800" height="600" fill="url(#deskMat)" />
+
+  <!-- Archival cream specimen plate -->
+  <g filter="url(#paperShadow)">
+    <rect x="64" y="48" width="672" height="504" fill="url(#paperSheet)" stroke="#d3cebf" stroke-width="1" />
+  </g>
+
+  <!-- Inner grid coordinate frame: origin (100, 84), 25 cols * 24 = 600, 18 rows * 24 = 432 -->
+  <g transform="translate(100, 84)">
+    <rect width="600" height="432" fill="url(#lifeGrid)" stroke="#9e998b" stroke-width="1.2" />
+
+    <!-- Subtle crosshair divisions -->
+    <line x1="300" y1="0" x2="300" y2="432" stroke="#8b8f7d" stroke-opacity="0.32" stroke-dasharray="4 4" />
+    <line x1="0" y1="216" x2="600" y2="216" stroke="#8b8f7d" stroke-opacity="0.32" stroke-dasharray="4 4" />
+
+    <!-- Prior-state (t - 1) reconstructed ghost cells in pale sage-stone -->
+    <g fill="#c2c7b4" stroke="#8a9279" stroke-width="0.7" stroke-opacity="0.55">
+      <!-- Ghost trail behind upper-left glider -->
+      <rect x="26" y="50" width="20" height="20" />
+      <rect x="50" y="74" width="20" height="20" />
+      <rect x="74" y="26" width="20" height="20" />
+      <rect x="74" y="50" width="20" height="20" />
+      <rect x="74" y="74" width="20" height="20" />
+
+      <!-- Ghost phase of central-left pulsar (orthogonal arms) -->
+      <rect x="194" y="122" width="20" height="20" />
+      <rect x="194" y="146" width="20" height="20" />
+      <rect x="266" y="122" width="20" height="20" />
+      <rect x="266" y="146" width="20" height="20" />
+      <rect x="194" y="266" width="20" height="20" />
+      <rect x="194" y="290" width="20" height="20" />
+      <rect x="266" y="266" width="20" height="20" />
+      <rect x="266" y="290" width="20" height="20" />
+      <rect x="122" y="194" width="20" height="20" />
+      <rect x="146" y="194" width="20" height="20" />
+      <rect x="314" y="194" width="20" height="20" />
+      <rect x="338" y="194" width="20" height="20" />
+
+      <!-- Ghost trail behind LWSS (top-right) -->
+      <rect x="410" y="74" width="20" height="20" />
+      <rect x="434" y="50" width="20" height="20" />
+      <rect x="434" y="98" width="20" height="20" />
+      <rect x="482" y="50" width="20" height="20" />
+
+      <!-- Ghost prior state around lower-right R-pentomino / glider -->
+      <rect x="458" y="266" width="20" height="20" />
+      <rect x="482" y="242" width="20" height="20" />
+      <rect x="482" y="290" width="20" height="20" />
+      <rect x="530" y="314" width="20" height="20" />
+    </g>
+
+    <!-- Active cells (olive signal accent — transitional boundary cells) -->
+    <g fill="#565e48">
+      <!-- Pulsar inner bars -->
+      <rect x="170" y="170" width="20" height="20" />
+      <rect x="194" y="170" width="20" height="20" />
+      <rect x="266" y="170" width="20" height="20" />
+      <rect x="290" y="170" width="20" height="20" />
+      <rect x="170" y="242" width="20" height="20" />
+      <rect x="194" y="242" width="20" height="20" />
+      <rect x="266" y="242" width="20" height="20" />
+      <rect x="290" y="242" width="20" height="20" />
+
+      <!-- Glider leading edge -->
+      <rect x="98" y="74" width="20" height="20" />
+      <rect x="98" y="98" width="20" height="20" />
+
+      <!-- LWSS leading cells -->
+      <rect x="506" y="74" width="20" height="20" />
+      <rect x="506" y="98" width="20" height="20" />
+
+      <!-- Lower-right cluster -->
+      <rect x="458" y="290" width="20" height="20" />
+      <rect x="482" y="314" width="20" height="20" />
+      <rect x="506" y="290" width="20" height="20" />
+    </g>
+
+    <!-- Primary live automaton cells (charcoal ink) -->
+    <g fill="#292a23">
+      <!-- Upper-left Glider -->
+      <rect x="74" y="50" width="20" height="20" />
+      <rect x="50" y="98" width="20" height="20" />
+      <rect x="74" y="98" width="20" height="20" />
+
+      <!-- Classic Pulsar outer rings -->
+      <!-- Top outer -->
+      <rect x="146" y="98" width="20" height="20" />
+      <rect x="170" y="98" width="20" height="20" />
+      <rect x="194" y="98" width="20" height="20" />
+      <rect x="266" y="98" width="20" height="20" />
+      <rect x="290" y="98" width="20" height="20" />
+      <rect x="314" y="98" width="20" height="20" />
+      <!-- Bottom outer -->
+      <rect x="146" y="314" width="20" height="20" />
+      <rect x="170" y="314" width="20" height="20" />
+      <rect x="194" y="314" width="20" height="20" />
+      <rect x="266" y="314" width="20" height="20" />
+      <rect x="290" y="314" width="20" height="20" />
+      <rect x="314" y="314" width="20" height="20" />
+      <!-- Left outer -->
+      <rect x="98" y="146" width="20" height="20" />
+      <rect x="98" y="170" width="20" height="20" />
+      <rect x="98" y="242" width="20" height="20" />
+      <rect x="98" y="266" width="20" height="20" />
+      <!-- Right outer -->
+      <rect x="362" y="146" width="20" height="20" />
+      <rect x="362" y="170" width="20" height="20" />
+      <rect x="362" y="242" width="20" height="20" />
+      <rect x="362" y="266" width="20" height="20" />
+
+      <!-- Lightweight Spaceship (upper-right) -->
+      <rect x="434" y="74" width="20" height="20" />
+      <rect x="458" y="74" width="20" height="20" />
+      <rect x="482" y="74" width="20" height="20" />
+      <rect x="434" y="122" width="20" height="20" />
+      <rect x="482" y="122" width="20" height="20" />
+
+      <!-- R-pentomino & beacon (lower-right) -->
+      <rect x="458" y="242" width="20" height="20" />
+      <rect x="434" y="266" width="20" height="20" />
+      <rect x="482" y="266" width="20" height="20" />
+      <rect x="530" y="338" width="20" height="20" />
+      <rect x="554" y="338" width="20" height="20" />
+      <rect x="530" y="362" width="20" height="20" />
+      <rect x="554" y="362" width="20" height="20" />
+    </g>
+
+    <!-- Reverse-inference vector arrows (t -> t-1) -->
+    <g fill="none" stroke="#565e48" stroke-width="1.35" stroke-dasharray="4 3">
+      <path d="M 108 108 L 46 60" />
+      <path d="M 508 84 L 424 84" />
+      <path d="M 492 314 L 468 276" />
+    </g>
+    <g fill="#565e48">
+      <circle cx="46" cy="60" r="3.2" />
+      <circle cx="424" cy="84" r="3.2" />
+      <circle cx="468" cy="276" r="3.2" />
+    </g>
+
+    <!-- Corner registration ticks -->
+    <g stroke="#292a23" stroke-width="1.4" fill="none">
+      <path d="M -10 0 h 6 M 0 -10 v 6" />
+      <path d="M 604 0 h 6 M 600 -10 v 6" />
+      <path d="M -10 432 h 6 M 0 436 v 6" />
+      <path d="M 604 432 h 6 M 600 436 v 6" />
+    </g>
+  </g>
+</svg>

@@ -435,7 +435,7 @@ export default function App() {
         <section aria-labelledby="hero-title" className={`${container} pt-12 pb-16 sm:pt-[64px] sm:pb-[84px]`}>
           <div className="relative isolate">
             <ContourField />
-            <SectionLabel>Data science · Machine learning · MLOps</SectionLabel>
+            <SectionLabel>AI · Data science · Machine learning · MLOps</SectionLabel>
             <div className="mt-4 grid items-end gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,0.52fr)] md:gap-10">
               <h1
                 id="hero-title"
