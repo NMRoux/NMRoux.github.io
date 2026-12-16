@@ -11,6 +11,9 @@ import {
   socialLinks,
 } from './data/portfolio'
 import type { Category, Project } from './data/portfolio'
+import { articles } from './data/articles'
+import type { Article } from './data/articles'
+import { MarkdownArticle } from './components/MarkdownArticle'
 
 type Filter = 'All projects' | Category
 
@@ -330,6 +333,7 @@ function ContactForm() {
 
 const navLinks = [
   { label: 'Projects', href: '#projects' },
+  { label: 'Articles', href: '#articles' },
   { label: 'Capabilities', href: '#capabilities' },
   { label: 'Profile', href: '#profile' },
 ] as const
@@ -338,9 +342,14 @@ export default function App() {
   const [heroReady, setHeroReady] = useState(false)
   const [filter, setFilter] = useState<Filter>('All projects')
   const [selectedProject, setSelectedProject] = useState<Project>(projects[0])
+  const [selectedArticle, setSelectedArticle] = useState<Article>(articles[0])
+  const [articleProgress, setArticleProgress] = useState(0)
   const [menuOpen, setMenuOpen] = useState(false)
   const dialogRef = useRef<HTMLDialogElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
+  const articleDialogRef = useRef<HTMLDialogElement>(null)
+  const articleTriggerRef = useRef<HTMLButtonElement>(null)
+  const articleScrollRef = useRef<HTMLDivElement>(null)
 
   const shownProjects =
     filter === 'All projects' ? projects : projects.filter(item => item.category === filter)
@@ -351,6 +360,23 @@ export default function App() {
       : projects.filter(item => item.category === category).length
 
   const selectedArt = projectArt[selectedProject.art]
+
+  function openArticle(article: Article, trigger: HTMLButtonElement) {
+    articleTriggerRef.current = trigger
+    setSelectedArticle(article)
+    setArticleProgress(0)
+    articleDialogRef.current?.showModal()
+    if (articleScrollRef.current) {
+      articleScrollRef.current.scrollTop = 0
+    }
+  }
+
+  function handleArticleScroll() {
+    const el = articleScrollRef.current
+    if (!el) return
+    const scrollable = el.scrollHeight - el.clientHeight
+    setArticleProgress(scrollable > 0 ? Math.min(100, Math.round((el.scrollTop / scrollable) * 100)) : 0)
+  }
 
   return (
     <>
@@ -578,11 +604,69 @@ export default function App() {
           </div>
         </section>
 
+        <section id="articles" aria-labelledby="articles-title" className={`${container} scroll-mt-6`}>
+          <div className="border-t border-line py-14 sm:py-20">
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <SectionLabel>02. Articles</SectionLabel>
+                <h2 id="articles-title" className={`${titleType} mt-3`}>
+                  Writing &amp; notes
+                </h2>
+              </div>
+              <p className="max-w-[46ch] text-sm leading-6 text-muted">
+                Long-form technical essays and implementation notes rendered from Markdown in an expanded reading view.
+              </p>
+            </div>
+
+            <div className="mt-10 grid gap-7 md:grid-cols-2">
+              {articles.map(article => (
+                <article
+                  key={article.id}
+                  className="group relative flex flex-col justify-between border border-line bg-stone/35 p-6 transition-colors duration-150 focus-within:border-signal hover:border-signal sm:p-8"
+                >
+                  <div>
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-mono text-xs">
+                      <span className="text-signal">{article.topic}</span>
+                      <span className="tabular-nums text-muted">
+                        {article.publishedAt} · {article.readTime}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-4 font-display text-[26px] leading-snug tracking-[-0.03em] text-ink text-balance sm:text-[30px]">
+                      <button
+                        type="button"
+                        aria-haspopup="dialog"
+                        aria-label={`Read article: ${article.title}`}
+                        onClick={event => openArticle(article, event.currentTarget)}
+                        className="flex w-full items-start justify-between gap-4 text-left after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-offset-4"
+                      >
+                        <span>{article.title}</span>
+                        <span className="mt-1.5 shrink-0 text-signal motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-gallery motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1 motion-safe:group-has-[:focus-visible]:translate-x-1 motion-safe:group-has-[:focus-visible]:-translate-y-1">
+                          <Icon name="diagonal" size={18} />
+                        </span>
+                      </button>
+                    </h3>
+
+                    <p className="mt-3 text-sm leading-7 text-muted sm:text-base">{article.excerpt}</p>
+                  </div>
+
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4">
+                    <p className="font-mono text-xs text-muted/90">{article.tags.join(' · ')}</p>
+                    <span className="inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap text-ink transition-colors duration-150 group-hover:text-signal">
+                      Read article <Icon name="arrow" size={15} />
+                    </span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section id="capabilities" aria-labelledby="capabilities-title" className={`${container} scroll-mt-6`}>
           <div className="border-t border-line py-14 sm:py-20">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
-                <SectionLabel>02. Capabilities</SectionLabel>
+                <SectionLabel>03. Capabilities</SectionLabel>
                 <h2 id="capabilities-title" className={`${titleType} mt-3`}>
                   Areas of practice
                 </h2>
@@ -610,7 +694,7 @@ export default function App() {
         <section id="profile" aria-labelledby="profile-title" className={`${container} scroll-mt-6`}>
           <div className="grid items-start gap-12 border-t border-line py-14 sm:py-20 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
             <div>
-              <SectionLabel>03. Profile</SectionLabel>
+              <SectionLabel>04. Profile</SectionLabel>
               <h2 id="profile-title" className={`${titleType} mt-3`}>
                 About me
               </h2>
@@ -687,7 +771,7 @@ export default function App() {
         <section id="contact" aria-labelledby="contact-title" className="scroll-mt-6 border-y border-line bg-stone">
           <div className={`${container} grid items-start gap-10 py-14 sm:py-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16`}>
             <div>
-              <SectionLabel>04. Contact</SectionLabel>
+              <SectionLabel>05. Contact</SectionLabel>
               <h2 id="contact-title" className={`${titleType} mt-3`}>
                 Let’s talk.
               </h2>
@@ -815,6 +899,106 @@ export default function App() {
                 Close
               </button>
             </div>
+          </div>
+        </div>
+      </dialog>
+
+      <dialog
+        ref={articleDialogRef}
+        onClose={() => articleTriggerRef.current?.focus()}
+        onClick={event => {
+          if (event.target === event.currentTarget) articleDialogRef.current?.close()
+        }}
+        aria-labelledby="article-modal-title"
+        className="m-auto h-[92dvh] max-h-[92dvh] w-[calc(100%-1.5rem)] max-w-[960px] overflow-hidden border border-line bg-canvas p-0 text-ink backdrop:bg-ink/70 sm:w-[calc(100%-3rem)]"
+      >
+        <div className="flex h-full flex-col">
+          <div className="relative flex shrink-0 items-center justify-between gap-4 border-b border-line bg-canvas px-6 py-3.5 sm:px-10">
+            <div className="min-w-0 font-mono text-xs">
+              <span className="text-signal">Article {selectedArticle.id}</span>
+              <span aria-hidden="true" className="mx-2 text-muted/60">
+                ·
+              </span>
+              <span className="text-muted">{selectedArticle.topic}</span>
+              <span aria-hidden="true" className="mx-2 hidden text-muted/60 sm:inline">
+                ·
+              </span>
+              <span className="hidden tabular-nums text-muted sm:inline">{selectedArticle.readTime}</span>
+            </div>
+
+            <button
+              type="button"
+              autoFocus
+              aria-label="Close article reader"
+              onClick={() => articleDialogRef.current?.close()}
+              className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-line bg-canvas px-3.5 text-sm font-medium text-ink transition-colors duration-150 hover:bg-stone"
+            >
+              <span>Close</span>
+              <Icon name="close" size={16} />
+            </button>
+
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-transparent"
+            >
+              <div
+                className="h-full w-full origin-left bg-signal transition-transform duration-100 ease-out"
+                style={{ transform: `scaleX(${articleProgress / 100})` }}
+              />
+            </div>
+          </div>
+
+          <div
+            ref={articleScrollRef}
+            onScroll={handleArticleScroll}
+            className="flex-1 overflow-y-auto scroll-smooth"
+          >
+            <article className="mx-auto w-full max-w-[68ch] px-6 py-10 sm:px-12 sm:py-14">
+              <header className="border-b border-line pb-8">
+                <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 font-mono text-xs text-muted">
+                  <span className="text-signal">{selectedArticle.topic}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{selectedArticle.publishedAt}</span>
+                  <span aria-hidden="true">·</span>
+                  <span className="tabular-nums">{selectedArticle.readTime}</span>
+                </div>
+
+                <h2
+                  id="article-modal-title"
+                  className="mt-4 font-display text-[clamp(2rem,3.8vw,3.1rem)] leading-[1.08] tracking-[-0.04em] text-ink text-balance"
+                >
+                  {selectedArticle.title}
+                </h2>
+
+                <p className="mt-4 text-lg leading-relaxed text-muted">{selectedArticle.subtitle}</p>
+
+                <p className="mt-5 font-mono text-xs text-muted/90">{selectedArticle.tags.join(' · ')}</p>
+              </header>
+
+              <div className="pt-8">
+                <MarkdownArticle content={selectedArticle.markdown} />
+              </div>
+
+              <footer className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
+                <button
+                  type="button"
+                  onClick={() => articleScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' })}
+                  className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-signal hover:underline"
+                >
+                  Back to top
+                  <span className="rotate-180">
+                    <Icon name="down" size={15} />
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => articleDialogRef.current?.close()}
+                  className={secondary}
+                >
+                  Close article
+                </button>
+              </footer>
+            </article>
           </div>
         </div>
       </dialog>

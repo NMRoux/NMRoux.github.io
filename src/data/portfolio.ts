@@ -1,3 +1,4 @@
+import rucklineArt from '../assets/images/proj_ruckline_1797460936624.jpg'
 import clinigraphArt from '../assets/images/proj_clinigraph_1797375641752.jpg'
 import helixlabArt from '../assets/images/proj_helixlab_1797375639977.jpg'
 import mixlabArt from '../assets/images/proj_mixlab_1797375640409.jpg'
@@ -16,7 +17,6 @@ import creditScoringArt from '../assets/images/proj_credit_scoring_1797451123231
 import dataStackArt from '../assets/images/alt_cloud_data_1797375203824.jpg'
 import neuroRobotArt from '../assets/images/alt_robotics_bio_1797375203557.jpg'
 import dnaAlignmentArt from '../assets/images/proj_dna_alignment_1797451123174.jpg'
-import portfolioWebArt from '../assets/images/proj_portfolio_web_1797451125355.jpg'
 
 export type Category =
   | 'Computer Vision'
@@ -28,6 +28,7 @@ export type Category =
   | 'MLOps'
 
 export type ArtKey =
+  | 'ruckline'
   | 'clinigraph'
   | 'helixlab'
   | 'mixlab'
@@ -84,100 +85,105 @@ export interface SocialLink {
 export const GITHUB_URL = 'https://github.com/NMRoux'
 
 export const projectArt: Record<ArtKey, { src: string; alt: string; plate: string }> = {
+  ruckline: {
+    src: rucklineArt,
+    alt: 'Weathered olive-brown stitched leather rugby ball resting beside archival tactical pitch diagrams and a brushed brass stopwatch on dark slate.',
+    plate: 'Plate I · Rugby Union Analytics & Match Modeling',
+  },
   clinigraph: {
     src: clinigraphArt,
     alt: 'Olive linen clinical archive binders, translucent anatomical chart overlays, and index cards arranged on dark stone.',
-    plate: 'Plate I · Clinical Document & Agent Workflows',
+    plate: 'Plate II · Clinical Document & Agent Workflows',
   },
   helixlab: {
     src: helixlabArt,
     alt: 'Precision three-blade matte titanium propeller rotor inside a dark wind tunnel rig with soft airflow streamlines.',
-    plate: 'Plate II · Propeller Physics & Fluid Dynamics',
+    plate: 'Plate III · Propeller Physics & Fluid Dynamics',
   },
   mixlab: {
     src: mixlabArt,
     alt: 'Brushed bronze calibration weights ascending stepped travertine blocks along a geometric optimization curve.',
-    plate: 'Plate III · Multi-Objective Media Optimization',
+    plate: 'Plate IV · Multi-Objective Media Optimization',
   },
   myopace: {
     src: myopaceArt,
     alt: 'Borosilicate laboratory vial, natural linen recovery wrap, and matte slate stopwatch resting on travertine stone.',
-    plate: 'Plate IV · Metabolic & Muscle Recovery Tracking',
+    plate: 'Plate V · Metabolic & Muscle Recovery Tracking',
   },
   epoch: {
     src: epochArchitectArt,
     alt: 'Hand-sculpted travertine relief continents set over a dark patinated bronze cartographic globe.',
-    plate: 'Plate V · Cartographic 3D Planetary Simulation',
+    plate: 'Plate VI · Cartographic 3D Planetary Simulation',
   },
   leukemia: {
     src: leukemiaArt,
     alt: 'Optical microscopy peripheral blood smear depicting erythrocytes and nucleated leukemic lymphoblasts within a classification reticle.',
-    plate: 'Plate VI · Hematologic Cell Classification',
+    plate: 'Plate VII · Hematologic Cell Classification',
   },
   kidney: {
     src: kidneyArt,
     alt: 'Optical microscopy slide showing a renal glomerulus and surrounding kidney tubules stained in muted olive and warm cream tones.',
-    plate: 'Plate VII · Renal Glomerulus Histology',
+    plate: 'Plate VIII · Renal Glomerulus Histology',
   },
   plant: {
     src: plantArt,
     alt: 'Close-up botanical study of veined apple orchard leaves in soft overcast light with desaturated sage-olive grading.',
-    plate: 'Plate VIII · Orchard Foliage Pathology',
+    plate: 'Plate IX · Orchard Foliage Pathology',
   },
   wildlife: {
     src: wildlifeArt,
     alt: 'High-angle aerial documentary photograph of a marine seal colony resting along a pale coastal sandbar beside misty ocean water.',
-    plate: 'Plate IX · Aerial Marine Wildlife Census',
+    plate: 'Plate X · Aerial Marine Wildlife Census',
   },
   conway: {
     src: conwayArt,
     alt: 'Archival cellular automaton lattice showing Conway’s Game of Life gliders, pulsar, and reconstructed prior states.',
-    plate: 'Plate X · Reverse Cellular Automaton Grid',
+    plate: 'Plate XI · Reverse Cellular Automaton Grid',
   },
   scientificNlp: {
     src: scientificNlpArt,
     alt: 'Open archival scientific research journals stacked on warm stone under diffused studio window light.',
-    plate: 'Plate XI · Scientific Corpus & Citations',
+    plate: 'Plate XII · Scientific Corpus & Citations',
   },
   disasterTweets: {
     src: disasterTweetsArt,
     alt: 'Matte charcoal emergency weather radio transceiver and storm dispatch sheets beside a rain-streaked city skyline window.',
-    plate: 'Plate XII · Real-Time Emergency Signal Detection',
+    plate: 'Plate XIII · Real-Time Emergency Signal Detection',
   },
   parisProperty: {
     src: parisPropertyArt,
     alt: 'Aerial view of Parisian Haussmann zinc rooftops and geometric limestone boulevards in soft morning mist.',
-    plate: 'Plate XIII · Parisian Urban Real Estate',
+    plate: 'Plate XIV · Parisian Urban Real Estate',
   },
   momentum: {
     src: momentumArt,
     alt: 'Overhead quantitative research desk with archival cream sheets of ascending equity trend curves, scatter plots, and a brass ruler.',
-    plate: 'Plate XIV · Equity Momentum Backtesting',
+    plate: 'Plate XV · Equity Momentum Backtesting',
   },
   creditScoring: {
     src: creditScoringArt,
     alt: 'Folded residential house floor plans, brushed bronze house key, and geometric risk calibration cards on travertine stone.',
-    plate: 'Plate XV · Home Credit Risk & Explainability',
+    plate: 'Plate XVI · Home Credit Risk & Explainability',
   },
   dataStack: {
     src: dataStackArt,
     alt: 'Minimalist data center server racks and neatly routed matte black network conduits in a quiet corridor.',
-    plate: 'Plate XVI · Containerized Open-Source Data Stack',
+    plate: 'Plate XVII · Containerized Open-Source Data Stack',
   },
   awsCluster: {
     src: `${import.meta.env.BASE_URL}studies/network.webp`,
     alt: 'Sculptural three-dimensional distributed node network suspended in dark olive charcoal light.',
-    plate: 'Plate XVII · Distributed Cloud ML Cluster',
+    plate: 'Plate XVIII · Distributed Cloud ML Cluster',
   },
   neuroRobot: {
     src: neuroRobotArt,
     alt: 'Precision articulated robotic arm beside laboratory glassware and calipers on a dark honed slate engineering workbench.',
-    plate: 'Plate XVIII · Autonomous Neurorehabilitation Robotics',
+    plate: 'Plate XIX · Autonomous Neurorehabilitation Robotics',
   },
   dnaAlignment: {
     src: dnaAlignmentArt,
     alt: 'Frosted glass and brushed bronze DNA double-helix molecular model beside pairwise nucleotide alignment strips on dark slate.',
-    plate: 'Plate XIX · Pairwise DNA & RNA Sequence Alignment',
+    plate: 'Plate XX · Pairwise DNA & RNA Sequence Alignment',
   },
 }
 
@@ -194,6 +200,22 @@ export const categories: readonly Category[] = [
 export const projects: readonly Project[] = [
   {
     id: '01',
+    name: 'Ruckline',
+    subtitle: 'Rugby union analytics, ML match predictions & news intelligence',
+    category: 'GenAI & Applications',
+    art: 'ruckline',
+    summary:
+      'Full-stack rugby intelligence platform pairing position-weighted player ratings, 11 zero-leakage Python ML match prediction models, and AI-grounded news analysis.',
+    context:
+      'National and club rugby union spans fragmented competitions and uneven fixture cadences, making consistent player evaluation, calibrated match forecasting, and context-aware news synthesis hard to unify in one workflow.',
+    approach:
+      'Built a full-stack TypeScript, React, Express, and PostgreSQL (pgvector) platform backed by a Python 3.11 scoring and ML engine—computing customizable position-weighted player ratings, normalized team scores, Elo, Glicko-2, Dixon-Coles, and linear match models with chronological backtesting, plus on-request grounded news intelligence.',
+    tools: ['Python', 'TypeScript', 'PostgreSQL', 'Express', 'Machine Learning'],
+    repoUrl: `${GITHUB_URL}/Ruckline`,
+    repoLabel: 'View repository',
+  },
+  {
+    id: '02',
     name: 'CliniGraph',
     subtitle: 'Hospital & clinic agentic document workflow manager',
     category: 'Data Engineering & Cloud',
@@ -209,7 +231,7 @@ export const projects: readonly Project[] = [
     repoLabel: 'View repository',
   },
   {
-    id: '02',
+    id: '03',
     name: 'HelixLab',
     subtitle: 'GPU-accelerated 3D propeller physics & fluid dynamics workbench',
     category: 'Engineering & Systems',
@@ -225,7 +247,7 @@ export const projects: readonly Project[] = [
     repoLabel: 'View repository',
   },
   {
-    id: '03',
+    id: '04',
     name: 'MixLab',
     subtitle: 'Marketing mix modeling & multi-objective ad budget optimization',
     category: 'Finance & Analytics',
@@ -241,7 +263,7 @@ export const projects: readonly Project[] = [
     repoLabel: 'View repository',
   },
   {
-    id: '04',
+    id: '05',
     name: 'MyoPace',
     subtitle: 'Offline-first PWA for rhabdomyolysis & muscle recovery tracking',
     category: 'Engineering & Systems',
@@ -257,7 +279,7 @@ export const projects: readonly Project[] = [
     repoLabel: 'View repository',
   },
   {
-    id: '05',
+    id: '06',
     name: 'Aethel: Epoch Architect',
     subtitle: 'Minimalist 3D planetary grand strategy & civilization simulation',
     category: 'Engineering & Systems',
@@ -273,7 +295,7 @@ export const projects: readonly Project[] = [
     repoLabel: 'View repository',
   },
   {
-    id: '06',
+    id: '07',
     name: 'Cell Classification in Leukemia',
     subtitle: 'Image classification for blood cell diagnostics',
     category: 'Computer Vision',
@@ -288,7 +310,7 @@ export const projects: readonly Project[] = [
     repoLabel: 'View on GitHub',
   },
   {
-    id: '07',
+    id: '08',
     name: 'Kidney Glomerulus Segmentation',
     subtitle: 'Instance segmentation across high-resolution microscopy slides',
     category: 'Computer Vision',
@@ -303,7 +325,7 @@ export const projects: readonly Project[] = [
     repoLabel: 'View on GitHub',
   },
   {
-    id: '08',
+    id: '09',
     name: 'Plant Pathology',
     subtitle: 'Identifying parasites and bacterial infestation in apple orchards',
     category: 'Computer Vision',
@@ -318,7 +340,7 @@ export const projects: readonly Project[] = [
     repoLabel: 'View on GitHub',
   },
   {
-    id: '09',
+    id: '10',
     name: 'Wildlife Preservation',
     subtitle: 'Automated population counting via aerial object detection',
     category: 'Computer Vision',
@@ -333,7 +355,7 @@ export const projects: readonly Project[] = [
     repoLabel: 'View on GitHub',
   },
   {
-    id: '10',
+    id: '11',
     name: 'Conway’s Reverse Game',
     subtitle: 'Inferring prior cellular automaton states with deep learning',
     category: 'Computer Vision',
@@ -348,7 +370,7 @@ export const projects: readonly Project[] = [
     repoLabel: 'View on GitHub',
   },
   {
-    id: '11',
+    id: '12',
     name: 'NLP in Scientific Publications',
     subtitle: 'Detecting public dataset citations across research papers',
     category: 'NLP & Text',
@@ -363,7 +385,7 @@ export const projects: readonly Project[] = [
     repoLabel: 'View on GitHub',
   },
   {
-    id: '12',
+    id: '13',
     name: 'Disaster Tweet Classification',
     subtitle: 'Identifying real-time emergency signals in social posts',
     category: 'NLP & Text',
@@ -378,7 +400,7 @@ export const projects: readonly Project[] = [
     repoLabel: 'View on GitHub',
   },
   {
-    id: '13',
+    id: '14',
     name: 'Parisian Property Prices',
     subtitle: 'Street-level geospatial mapping and price prediction',
     category: 'Finance & Analytics',
@@ -393,7 +415,7 @@ export const projects: readonly Project[] = [
     repoLabel: 'View on GitHub',
   },
   {
-    id: '14',
+    id: '15',
     name: 'Momentum Trading Strategies',
     subtitle: 'Decomposing abnormal excess returns in equity momentum',
     category: 'Finance & Analytics',
@@ -408,7 +430,7 @@ export const projects: readonly Project[] = [
     repoLabel: 'View on GitHub',
   },
   {
-    id: '15',
+    id: '16',
     name: 'Home Credit Scoring & API',
     subtitle: 'Interactive model serving and explainability dashboard',
     category: 'Finance & Analytics',
@@ -423,7 +445,7 @@ export const projects: readonly Project[] = [
     repoLabel: 'View on GitHub',
   },
   {
-    id: '16',
+    id: '17',
     name: 'Open-Source Data Stack',
     subtitle: 'Containerized orchestration, ingestion, and SQL transformation',
     category: 'Data Engineering & Cloud',
@@ -438,7 +460,7 @@ export const projects: readonly Project[] = [
     repoLabel: 'View on GitHub',
   },
   {
-    id: '17',
+    id: '18',
     name: 'AWS Cloud ML Deployment',
     subtitle: 'Distributed deep-learning feature extraction on AWS EMR',
     category: 'Data Engineering & Cloud',
@@ -453,7 +475,7 @@ export const projects: readonly Project[] = [
     repoLabel: 'View on GitHub',
   },
   {
-    id: '18',
+    id: '19',
     name: 'Neurorehabilitation Robot',
     subtitle: 'Interactive autonomous assistant for post-stroke recovery',
     category: 'Engineering & Systems',
@@ -468,7 +490,7 @@ export const projects: readonly Project[] = [
     repoLabel: 'View on GitHub',
   },
   {
-    id: '19',
+    id: '20',
     name: 'DNA / RNA Sequence Matching',
     subtitle: 'Mobile pairwise sequence alignment for bioinformatics',
     category: 'Engineering & Systems',
