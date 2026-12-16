@@ -441,16 +441,16 @@ export default function App() {
                 id="hero-title"
                 className="font-display text-[clamp(2.85rem,7vw,6.8rem)] leading-[0.99] tracking-[-0.058em] text-balance"
               >
-                Finding form
+                Finding value
                 <br />
                 <em className="relative isolate font-normal text-signal">
                   <span
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 -z-10 hidden whitespace-nowrap text-transparent [-webkit-text-stroke:1px_#7d846e] motion-safe:block motion-safe:animate-title-register"
                   >
-                    in the noise.
+                    in data.
                   </span>
-                  in the noise.
+                  in data.
                 </em>
               </h1>
               <div className="md:justify-self-end md:pb-1">
